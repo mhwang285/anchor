@@ -5,6 +5,7 @@ LABEL maintainer.email="tucker_hwang@berkeley.edu"
 
 ENV LANG=C.UTF-8
 
+ARG ROOUNFOLD_VER=3.0.5
 ARG ROOT_BIN=root_v6.36.04.Linux-ubuntu24.04-x86_64-gcc13.3.tar.gz
 
 WORKDIR /opt
@@ -33,10 +34,10 @@ RUN cd /opt/apps \
  && echo /opt/apps/root/lib >> /etc/ld.so.conf \
  && ldconfig \
  && yes | unminimize \
- && git clone --depth 1 --branch 3.0.5 https://gitlab.cern.ch/RooUnfold/RooUnfold.git \
+ && git clone --depth 1 --branch ${ROOUNFOLD_VER} https://gitlab.cern.ch/RooUnfold/RooUnfold.git \
  && cd RooUnfold \
  && mkdir build \
  && cd build \
  && cmake .. \
  && make -j$(nproc) \
- && echo "3.0.5" > /opt/apps/RooUnfold/build/version.txt
+ && echo "${ROOUNFOLD_VER}" > /opt/apps/RooUnfold/build/version.txt

@@ -1,9 +1,9 @@
 REPO  ?= tch285
 IMAGE ?= roounfold
-TAG   ?= latest
+TAG   ?= 3.0.5
 
 build:
-	docker build -t $(REPO)/$(IMAGE):$(TAG) .
+	docker build --build-arg ROOUNFOLD_VER=$(TAG) -t $(REPO)/$(IMAGE):$(TAG) .
 push:
 	docker push $(REPO)/$(IMAGE):$(TAG)
 run:
