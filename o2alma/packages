@@ -4,3 +4,4 @@ yaml-cpp-devel
 wget
 python3-pip
 jq
+less
