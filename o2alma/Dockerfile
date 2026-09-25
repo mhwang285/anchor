@@ -2,6 +2,7 @@ FROM docker.io/almalinux/9-base:9.5-20250307
 
 COPY alice-system-deps.repo /etc/yum.repos.d/
 COPY packages /home/
+ENV LESSOPEN="lesspipe.sh %s"
 RUN dnf install -y epel-release dnf-plugins-core && \
     dnf update -y && \
     dnf config-manager --set-enabled crb && \

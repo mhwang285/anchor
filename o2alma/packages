@@ -5,3 +5,4 @@ wget
 python3-pip
 jq
 less
+ninja-build
