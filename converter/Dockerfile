@@ -1,28 +1,23 @@
-FROM ubuntu:24.04
+FROM docker.io/almalinux/9-base:9.7-20260129
 
-LABEL maintainer.name="Tucker Hwang"
-LABEL maintainer.email="tucker_hwang@berkeley.edu"
+ARG WORKING_DIR=/opt
+WORKDIR $WORKING_DIR
 
-ENV LANG=C.UTF-8
+COPY alice-system-deps.repo /etc/yum.repos.d/
+COPY packages $WORKING_DIR/
+ENV ALIBUILD_WORK_DIR=$WORKING_DIR/sw
 
-ARG ROOT_BIN=root_v6.36.04.Linux-ubuntu24.04-x86_64-gcc13.3.tar.gz
-
-WORKDIR /opt/apps
-
-COPY packages ./
-
-RUN apt-get update -qq \
- && ln -sf /usr/share/zoneinfo/UTC /etc/localtime \
- && apt-get -y install --no-install-recommends $(cat packages) wget \
- && rm -rf /var/lib/apt/lists/* \
- && wget https://root.cern/download/${ROOT_BIN} \
- && tar -xzvf ${ROOT_BIN} \
- && rm -f ${ROOT_BIN} \
- && echo /opt/apps/root/lib >> /etc/ld.so.conf \
- && ldconfig
-# RUN yes | unminimize
-
-ENV ROOTSYS=/opt/apps/root
-ENV PATH=$ROOTSYS/bin:$PATH
-ENV PYTHONPATH=$ROOTSYS/lib:$PYTHONPATH
-ENV CLING_STANDARD_PCH=none
+RUN dnf install -y epel-release dnf-plugins-core \
+ && dnf update -y \
+ && dnf config-manager --set-enabled crb \
+ && dnf group install -y 'Development Tools' \
+ && dnf update -y \
+ && dnf install -y alice-o2-full-deps alibuild \
+ && dnf install -y $(cat $WORKING_DIR/packages) \
+ && dnf clean all \
+ && rm -rf /var/cache/yum \
+ && eval "$(alienv shell-helper)" \
+ && aliBuild init \
+ && aliBuild analytics off \
+ && aliBuild build JAliEn-ROOT -j10 \
+ && alienv q
