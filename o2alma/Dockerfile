@@ -14,4 +14,7 @@ RUN dnf install -y epel-release dnf-plugins-core && \
     rm -rf /var/cache/yum && \
     wget -O /usr/local/bin/direnv https://github.com/direnv/direnv/releases/download/v2.37.1/direnv.linux-arm64 && \
     chmod +x /usr/local/bin/direnv && \
-    pip install pre-commit
+    dnf install -y python3.11 python3.11-pip && \
+    python3.11 -m venv /opt/pre-commit && \
+    /opt/pre-commit/bin/pip install --no-cache-dir pre-commit && \
+    ln -s /opt/pre-commit/bin/pre-commit /usr/local/bin/pre-commit
