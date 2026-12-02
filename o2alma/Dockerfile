@@ -15,7 +15,4 @@ RUN dnf install -y epel-release dnf-plugins-core && \
     wget -O /usr/local/bin/direnv https://github.com/direnv/direnv/releases/download/v2.38.2/direnv.linux-amd64 && \
     echo "eval \"\$(direnv hook bash)\"" >> ~/.bashrc && \
     chmod +x /usr/local/bin/direnv && \
-    dnf install -y python3.11 python3.11-pip && \
-    python3.11 -m venv /opt/pre-commit && \
-    /opt/pre-commit/bin/pip install --no-cache-dir pre-commit && \
-    ln -s /opt/pre-commit/bin/pre-commit /usr/local/bin/pre-commit
+    pip install pre-commit
