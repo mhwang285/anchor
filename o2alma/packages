@@ -6,3 +6,4 @@ python3-pip
 jq
 less
 ninja-build
+bash-completion
